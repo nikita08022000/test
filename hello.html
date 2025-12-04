@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добро пожаловать!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        input:focus {
+            border-color: #2575fc;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 117, 252, 0.2);
+        }
+        
+        .welcome-message {
+            display: none;
+            padding: 30px 0;
+            animation: fadeIn 1s;
+        }
+        
+        .welcome-text {
+            font-size: 2rem;
+            color: #2575fc;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .reset-btn {
+            background: #f5f5f5;
+            color: #333;
+            margin-top: 20px;
+            padding: 12px 25px;
+            width: auto;
+            display: inline-block;
+        }
+        
+        .reset-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .welcome-text {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать!</h1>
+        <p class="subtitle">Пожалуйста, представьтесь, чтобы получить персональное приветствие</p>
+        
+        <div class="input-section" id="inputSection">
+            <input type="text" id="nameInput" placeholder="Введите ваше имя" autocomplete="off">
+            <button onclick="welcomeUser()">Войти</button>
+        </div>
+        
+        <div class="welcome-message" id="welcomeMessage">
+            <span class="emoji" id="welcomeEmoji">👋</span>
+            <div class="welcome-text" id="welcomeText"></div>
+            <button class="reset-btn" onclick="resetForm()">Представиться другим именем</button>
+        </div>
+        
+        <footer>
+            Сайт создан с помощью HTML, CSS и JavaScript
+        </footer>
+    </div>
+
+    <script>
+        // Функция для приветствия пользователя
+        function welcomeUser() {
+            const nameInput = document.getElementById('nameInput');
+            const inputSection = document.getElementById('inputSection');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const welcomeText = document.getElementById('welcomeText');
+            const welcomeEmoji = document.getElementById('welcomeEmoji');
+            
+            const name = nameInput.value.trim();
+            
+            // Если имя не введено, используем "Гость"
+            const displayName = name || "Гость";
+            
+            // Случайные приветственные сообщения и эмодзи
+            const greetings = [
+                "Привет, ",
+                "Добро пожаловать, ",
+                "Рад видеть тебя, ",
+                "Приветствую, ",
+                "Здравствуй, "
+            ];
+            
+            const emojis = ["👋", "😊", "🎉", "🌟", "🤗", "👍"];
+            
+            // Выбираем случайное приветствие и эмодзи
+            const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Устанавливаем текст приветствия
+            welcomeText.textContent = `${randomGreeting}${displayName}!`;
+            welcomeEmoji.textContent = randomEmoji;
+            
+            // Показываем приветствие и скрываем поле ввода
+            inputSection.style.display = 'none';
+            welcomeMessage.style.display = 'block';
+            
+            // Сохраняем имя в localStorage
+            localStorage.setItem('userName', displayName);
+        }
+        
+        // Функция для сброса формы
+        function resetForm() {
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('welcomeMessage').style.display = 'none';
+            document.getElementById('nameInput').value = '';
+            document.getElementById('nameInput').focus();
+        }
+        
+        // Проверяем, есть ли сохраненное имя при загрузке страницы
+        window.onload = function() {
+            const savedName = localStorage.getItem('userName');
+            if (savedName) {
+                // Автоматически приветствуем, если имя уже сохранено
+                document.getElementById('nameInput').value = savedName;
+                welcomeUser();
+            } else {
+                // Фокусируемся на поле ввода
+                document.getElementById('nameInput').focus();
+            }
+            
+            // Добавляем обработчик нажатия Enter
+            document.getElementById('nameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    welcomeUser();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
